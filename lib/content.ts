@@ -1,0 +1,144 @@
+export type Language = "pt" | "en";
+export type Localized = Readonly<Record<Language, string>>;
+
+export const locales = { pt: "pt-PT", en: "en" } satisfies Record<Language, string>;
+
+export const restaurant = {
+  name: "Hoshikuzu",
+  address: "Estrada N 249 4 4 KM 6, Abóboda, 2785-035 São Domingos de Rana",
+  phone: "964 713 309",
+  phoneHref: "tel:+351964713309",
+  directions: "https://www.google.com/maps/place//data=!4m2!3m1!1s0xd1ecff15e68b181:0x5b29a523ea4be7c3",
+  instagram: "https://www.instagram.com/hoshikuzu_bbq_sushi/",
+  tiktok: "https://www.tiktok.com/@hoshikuzu.sushi.p",
+  reservationUrl: process.env.NEXT_PUBLIC_RESERVATION_URL?.trim() || null,
+  menuUrl: process.env.NEXT_PUBLIC_MENU_URL?.trim() || null,
+  hours: {
+    monday: "12:00–23:00",
+    restOfWeek: { pt: "12:00–15:00 e 18:00–23:00", en: "12:00–15:00 and 18:00–23:00" },
+  },
+};
+
+export const bookingHref = restaurant.reservationUrl ?? "#contactos";
+
+export const copy = {
+  skip: { pt: "Saltar para o conteúdo", en: "Skip to content" },
+  home: { pt: "Hoshikuzu, início", en: "Hoshikuzu, home" },
+  navigation: { pt: "Navegação principal", en: "Main navigation" },
+  footerNavigation: { pt: "Navegação do rodapé", en: "Footer navigation" },
+  openNavigation: { pt: "Abrir navegação", en: "Open navigation" },
+  closeNavigation: { pt: "Fechar navegação", en: "Close navigation" },
+  language: { pt: "Idioma", en: "Language" },
+  concept: { pt: "Conceito", en: "Concept" },
+  space: { pt: "O espaço", en: "The space" },
+  menu: { pt: "Menu", en: "Menu" },
+  reviews: { pt: "Opiniões", en: "Reviews" },
+  pricing: { pt: "Preços", en: "Pricing" },
+  contact: { pt: "Contactos", en: "Contact" },
+  book: { pt: "Reservar mesa", en: "Book a table" },
+  viewMenu: { pt: "Ver menu", en: "View menu" },
+  cuisine: { pt: "Korean BBQ & Sushi", en: "Korean BBQ & Sushi" },
+  location: { pt: "Abóboda, São Domingos de Rana", en: "Abóboda, São Domingos de Rana" },
+  scroll: { pt: "Descobrir o Hoshikuzu", en: "Discover Hoshikuzu" },
+
+  conceptTitle: { pt: "Do Porto", en: "From Porto" },
+  conceptTitleAccent: { pt: "à Abóboda", en: "to Abóboda" },
+  conceptBody: {
+    pt: "O Hoshikuzu mudou-se do Porto para a Abóboda. À mesa, o churrasco coreano faz-se no grelhador, os pratos de sushi passam de mão em mão e cada pessoa escolhe o que quer provar a seguir.",
+    en: "Hoshikuzu moved from Porto to Abóboda. Korean barbecue cooks on the tabletop grill, plates of sushi make their way around, and everyone gets to choose what to try next.",
+  },
+  conceptImage: {
+    pt: "Entrada do Hoshikuzu, com um arco metálico e painéis em terracota",
+    en: "Hoshikuzu entrance with a metal arch and terracotta panels",
+  },
+  spaceTitle: { pt: "À volta da mesa", en: "Around the table" },
+  spaceBody: {
+    pt: "Bancos em tons de brasa, luz quente e um grelhador no centro da mesa.",
+    en: "Ember-toned booths, warm lighting and a grill at the centre of the table.",
+  },
+  menuTitle: { pt: "Da grelha ao sushi", en: "From grill to sushi" },
+  menuBody: {
+    pt: "Churrasco coreano e sushi para partilhar à mesa.",
+    en: "Korean barbecue and sushi to share at the table.",
+  },
+  menuPhotos: { pt: "Imagens ilustrativas", en: "Illustrative photos" },
+  pause: { pt: "Pausar fotos", en: "Pause photos" },
+  play: { pt: "Animar fotos", en: "Play photos" },
+  bbqRow: { pt: "Fotografias de churrasco coreano", en: "Korean barbecue photos" },
+  sushiRow: { pt: "Fotografias de sushi", en: "Sushi photos" },
+
+  reviewTitle: { pt: "À saída da mesa", en: "After the meal" },
+  reviewSample: { pt: "Opiniões ilustrativas", en: "Sample reviews" },
+  reviewCarousel: { pt: "carrossel", en: "carousel" },
+  reviewSlide: { pt: "opinião", en: "review" },
+  previous: { pt: "Opinião anterior", en: "Previous review" },
+  next: { pt: "Opinião seguinte", en: "Next review" },
+
+  pricingTitle: { pt: "Preços por serviço", en: "Prices by service" },
+  pricePending: { pt: "Preço a confirmar", en: "Price to be confirmed" },
+  promotionLabel: { pt: "Promoção no restaurante", en: "In-restaurant promotion" },
+  promotionTitle: {
+    pt: "Uma raspadinha grátis na sua visita",
+    en: "A free scratch card when you visit",
+  },
+  contactTitle: { pt: "Visite-nos na Abóboda", en: "Visit us in Abóboda" },
+  address: { pt: "Morada", en: "Address" },
+  hours: { pt: "Horário", en: "Opening hours" },
+  monday: { pt: "Segunda-feira", en: "Monday" },
+  continuous: { pt: "Serviço contínuo", en: "Continuous service" },
+  restOfWeek: { pt: "Terça-feira a domingo", en: "Tuesday to Sunday" },
+  call: { pt: "Ligar", en: "Call" },
+  directions: { pt: "Como chegar", en: "Get directions" },
+  socials: { pt: "Redes sociais", en: "Social media" },
+  tiktok: { pt: "TikTok", en: "TikTok" },
+  instagram: { pt: "Instagram", en: "Instagram" },
+} satisfies Record<string, Localized>;
+
+export const navigation = [
+  { href: "#conceito", label: copy.concept },
+  { href: "#espaco", label: copy.space },
+  { href: "#menu", label: copy.menu },
+  { href: "#precos", label: copy.pricing },
+  { href: "#contactos", label: copy.contact },
+];
+
+type PricingEntry = { label: Localized; price: Localized | null; details?: Localized };
+
+export const prices: PricingEntry[] = [
+  { label: { pt: "Almoço de segunda a sexta", en: "Monday–Friday lunch" }, price: null },
+  { label: { pt: "Jantar", en: "Dinner" }, price: null },
+  { label: { pt: "Fim de semana", en: "Weekend" }, price: null },
+];
+
+export const pricingConditions: Localized | null = null;
+export const promotionTerms: Localized | null = null;
+
+export const reviewContent: { isSample: boolean; entries: Localized[] } = {
+  isSample: true,
+  entries: [
+    {
+      pt: "Gostámos de grelhar à mesa e ir partilhando sushi. Foi um jantar para saborear com calma.",
+      en: "We loved grilling at the table and sharing sushi as we went. It was the kind of dinner you want to take your time over.",
+    },
+    {
+      pt: "A luz quente e os bancos corridos tornam a sala acolhedora, mesmo para um jantar a dois.",
+      en: "The warm lighting and booths make the room feel cosy, even for dinner for two.",
+    },
+    {
+      pt: "Fomos em grupo e cada pessoa pôde grelhar a carne ao seu gosto. Foi a melhor parte da noite.",
+      en: "We went as a group and everyone got to grill their meat just how they liked it. That was the best part of the night.",
+    },
+    {
+      pt: "Pedimos sushi primeiro e depois passámos à grelha. Gostámos de poder fazer as duas coisas na mesma refeição.",
+      en: "We started with sushi and then moved on to the grill. It was nice to have both in one meal.",
+    },
+    {
+      pt: "O grelhador dá sempre conversa. Acabámos por provar um pouco de tudo.",
+      en: "The grill got everyone talking. We ended up trying a little of everything.",
+    },
+    {
+      pt: "Os recantos da sala são ótimos para conversar. Ficámos à mesa mais tempo do que esperávamos.",
+      en: "The booths are lovely for conversation. We stayed at the table longer than we expected.",
+    },
+  ],
+};
