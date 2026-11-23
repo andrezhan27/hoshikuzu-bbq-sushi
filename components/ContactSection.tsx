@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock3, Instagram, MapPin, Music2, Phone } from "lucide-react";
+import { Clock3, Instagram, MapPin, Music2, Phone } from "lucide-react";
 import { copy, restaurant } from "@/lib/content";
 import { Text } from "./LanguageProvider";
 
@@ -6,22 +6,34 @@ export function ContactSection() {
   return (
     <section className="contact-section section-pad" id="contactos" tabIndex={-1} aria-labelledby="contact-title">
       <div className="shell contact-container">
+        <div className="contact-intro">
+          <p className="eyebrow"><Text value={copy.contact} /></p>
+          <h2 className="display-title" id="contact-title"><Text value={copy.contactTitle} /></h2>
+        </div>
         <div className="contact-layout">
-          <div className="contact-intro">
-            <p className="eyebrow"><Text value={copy.contact} /></p>
-            <h2 className="display-title" id="contact-title"><Text value={copy.contactTitle} /></h2>
-            <div className="contact-actions">
-              <a className="button button-gold" href={restaurant.phoneHref}><Phone size={15} aria-hidden /><Text value={copy.call} /></a>
-              <a className="button button-glass" href={restaurant.directions}><MapPin size={16} aria-hidden /><Text value={copy.directions} /></a>
-            </div>
-          </div>
+          <iframe
+            className="contact-map"
+            src={restaurant.mapEmbedUrl}
+            title="Hoshikuzu BBQ Sushi · Google Maps"
+            width={600}
+            height={450}
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
           <div className="contact-details">
             <div className="contact-block">
               <MapPin aria-hidden size={20} />
               <div>
                 <h3><Text value={copy.address} /></h3>
-                <address>{restaurant.address}</address>
-                <a className="contact-phone" href={restaurant.phoneHref}>{restaurant.phone}</a>
+                <address><a className="contact-link" href={restaurant.directions}>{restaurant.address}</a></address>
+              </div>
+            </div>
+            <div className="contact-block">
+              <Phone aria-hidden size={20} />
+              <div>
+                <h3><Text value={copy.phone} /></h3>
+                <a className="contact-link" href={restaurant.phoneHref}>{restaurant.phone}</a>
               </div>
             </div>
             <div className="contact-block">
@@ -46,8 +58,8 @@ export function ContactSection() {
         <aside className="social-card">
           <h3><Text value={copy.socials} /></h3>
           <div className="social-links">
-            <a href={restaurant.instagram}><Instagram size={17} aria-hidden /><span><Text value={copy.instagram} /></span><ArrowUpRight size={15} aria-hidden /></a>
-            <a href={restaurant.tiktok}><Music2 size={17} aria-hidden /><span><Text value={copy.tiktok} /></span><ArrowUpRight size={15} aria-hidden /></a>
+            <a className="liquid-glass" href={restaurant.instagram}><Instagram size={25} aria-hidden /><span><Text value={copy.instagram} /></span></a>
+            <a className="liquid-glass" href={restaurant.tiktok}><Music2 size={25} aria-hidden /><span><Text value={copy.tiktok} /></span></a>
           </div>
         </aside>
       </div>

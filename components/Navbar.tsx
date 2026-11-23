@@ -1,15 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, Menu, X } from "lucide-react";
 import { assets } from "@/lib/assets";
 import { bookingHref, copy, locales, navigation } from "@/lib/content";
 import { useLanguage } from "./LanguageProvider";
 
-export function Navbar() {
+function subscribeToScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+}
+
+function readScrolled() {
+  return window.scrollY > 24;
+}
+
+export function Navbar({ onReservationPage = false }: { onReservationPage?: boolean }) {
+  const homeTarget = (hash: string) => onReservationPage ? `/${hash}` : hash;
   const { language, setLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
+  const scrolled = useSyncExternalStore(subscribeToScroll, readScrolled, () => false);
   const root = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
@@ -49,59 +61,70 @@ export function Navbar() {
   }
 
   return (
-    <header
-      className="site-header"
-      ref={root}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
-      <a href="#inicio" className="brand-link" aria-label={copy.home[language]} onClick={() => followAnchor("#inicio")}>
-        <Image src={assets.lockup} alt="" width={404} height={80} loading="eager" />
-      </a>
-
-      <nav className="desktop-nav" aria-label={copy.navigation[language]}>
-        {navigation.map(({ href, label }) => <a key={href} href={href}>{label[language]}</a>)}
-      </nav>
-
-      <div className="nav-actions">
-        <div className="language-switch" role="group" aria-label={copy.language[language]}>
-          {(["pt", "en"] as const).map((option) => (
-            <button
-              type="button"
-              key={option}
-              lang={locales[option]}
-              aria-pressed={language === option}
-              aria-label={option === "pt" ? "Português" : "English"}
-              onClick={() => setLanguage(option)}
-            >
-              {option.toUpperCase()}
-            </button>
-          ))}
-        </div>
-        <a className="nav-book" href={bookingHref} onClick={() => followAnchor(bookingHref)}>
-          {copy.book[language]}
+    <>
+      <header
+        className={`site-header liquid-glass glass-navigation${onReservationPage ? "" : " home-header"}`}
+        data-visible={onReservationPage || scrolled || open}
+        ref={root}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
+      >
+        <a href={homeTarget("#inicio")} className="brand-link" aria-label={copy.home[language]} onClick={() => followAnchor(homeTarget("#inicio"))}>
+          <Image src={assets.lockup} alt="" width={404} height={80} sizes="9.5rem" loading={onReservationPage ? "eager" : "lazy"} />
         </a>
-        <button
-          ref={toggle}
-          className="icon-button mobile-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          aria-label={(open ? copy.closeNavigation : copy.openNavigation)[language]}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
-        </button>
-      </div>
 
-      <nav id="mobile-navigation" className="mobile-nav" hidden={!open} aria-label={copy.navigation[language]}>
-        {navigation.map(({ href, label }, index) => (
-          <a key={href} href={href} ref={index === 0 ? firstLink : undefined} onClick={() => followAnchor(href)}>
-            {label[language]}
-          </a>
-        ))}
-      </nav>
-    </header>
+        <nav className="desktop-nav" aria-label={copy.navigation[language]}>
+          {navigation.map(({ href, label }) => <a key={href} href={homeTarget(href)}>{label[language]}</a>)}
+        </nav>
+
+        <div className="nav-actions">
+          <div className="language-switch liquid-glass" role="group" aria-label={copy.language[language]}>
+            {(["pt", "en"] as const).map((option) => (
+              <button
+                type="button"
+                key={option}
+                lang={locales[option]}
+                aria-pressed={language === option}
+                aria-label={option === "pt" ? "Português" : "English"}
+                onClick={() => setLanguage(option)}
+              >
+                {option.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          {!onReservationPage && (
+            <Link className="nav-book liquid-glass glass-accent" href={bookingHref} onClick={() => setOpen(false)}>
+              {copy.book[language]}
+            </Link>
+          )}
+          <button
+            ref={toggle}
+            className="icon-button mobile-toggle liquid-glass"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={(open ? copy.closeNavigation : copy.openNavigation)[language]}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          </button>
+        </div>
+
+        <nav id="mobile-navigation" className="mobile-nav liquid-glass glass-navigation" hidden={!open} aria-label={copy.navigation[language]}>
+          {navigation.map(({ href, label }, index) => (
+            <a key={href} href={homeTarget(href)} ref={index === 0 ? firstLink : undefined} onClick={() => followAnchor(homeTarget(href))}>
+              {label[language]}
+            </a>
+          ))}
+        </nav>
+      </header>
+      {!onReservationPage && (
+        <Link className="button liquid-glass glass-accent mobile-booking" href={bookingHref} hidden={!scrolled}>
+          <CalendarDays size={16} aria-hidden />
+          {copy.book[language]}
+        </Link>
+      )}
+    </>
   );
 }

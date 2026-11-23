@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { useState, type KeyboardEvent } from "react";
 import { copy, reviewContent } from "@/lib/content";
@@ -57,13 +57,17 @@ export function ReviewCarousel() {
                 style={{ transform: `translateX(${relative * 100}%)` }}
               >
                 <div
-                  className="review-card"
+                  className="review-card liquid-glass glass-accent"
                   role="group"
                   aria-hidden={relative !== 0 || undefined}
                   aria-roledescription={copy.reviewSlide[language]}
                   aria-label={`${reviewIndex + 1} / ${reviews.length}`}
                 >
-                  <Quote size={25} strokeWidth={1.35} aria-hidden />
+                  {reviewContent.isSample && (
+                    <div className="review-stars" role="img" aria-label={copy.sampleRating[language]}>
+                      {Array.from({ length: 5 }, (_, star) => <Star key={star} size={14} fill="currentColor" aria-hidden />)}
+                    </div>
+                  )}
                   <blockquote>{reviews[reviewIndex][language]}</blockquote>
                   {reviewContent.isSample && <p className="review-sample"><Text value={copy.reviewSample} /></p>}
                 </div>
@@ -74,11 +78,11 @@ export function ReviewCarousel() {
       </motion.div>
 
       <div className="review-controls" onKeyDown={handleKeys}>
-        <button className="icon-button review-arrow" type="button" aria-label={copy.previous[language]} onClick={() => move(-1)}>
+        <button className="icon-button review-arrow liquid-glass" type="button" aria-label={copy.previous[language]} onClick={() => move(-1)}>
           <ArrowLeft size={19} aria-hidden />
         </button>
         <span className="review-count" aria-hidden>{index + 1} / {reviews.length}</span>
-        <button className="icon-button review-arrow" type="button" aria-label={copy.next[language]} onClick={() => move(1)}>
+        <button className="icon-button review-arrow liquid-glass" type="button" aria-label={copy.next[language]} onClick={() => move(1)}>
           <ArrowRight size={19} aria-hidden />
         </button>
       </div>

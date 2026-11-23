@@ -1,18 +1,20 @@
 import type { Localized } from "./content";
 
 export const assets = {
-  goldLogo: "/images/hoshikuzu-logo-gold.png",
-  lockup: "/images/hoshikuzu-lockup.png",
-  wideFlame: "/images/hoshikuzu-wide-flame.webp",
-  sweepingFlame: "/images/hoshikuzu-sweeping-flame.webp",
+  favicon: "/images/favicon.webp",
+  googleMark: "/images/google-g.webp",
+  logo: "/images/hoshikuzu-logo-white.webp",
+  lockup: "/images/hoshikuzu-lockup-white.webp",
+  embers: "/images/hoshikuzu-embers.webp",
   entrance: "/images/entrance.webp",
   hero: "/images/space-1.webp",
+  heroMobile: "/images/hero-mobile.webp",
   review: "/images/review-section.webp",
-  promotion: "/images/space-3.webp",
-  socialPreview: "/images/hoshikuzu-social.jpg",
+  promotion: "/images/hoshikuzu-raspadinha-promo.webp",
+  socialPreview: "/images/hoshikuzu-social-white.webp",
 };
 
-type VenuePhoto = { src: string; position: string; alt: Localized };
+type VenuePhoto = { src: string; position: string; alt: Localized; desktopOnly?: boolean };
 
 const booths = {
   pt: "Bancos corridos em terracota junto às mesas com grelhadores",
@@ -37,7 +39,7 @@ const sushiPlate = {
 
 export const venuePhotos: VenuePhoto[] = [
   { src: "/images/space-1.webp", position: "50% 69%", alt: booths },
-  { src: "/images/space-2.webp", position: "50% 68%", alt: sushiPlate },
+  { src: "/images/space-2.webp", position: "50% 68%", alt: sushiPlate, desktopOnly: true },
   {
     src: "/images/space-3.webp",
     position: "50% 67%",
@@ -56,57 +58,87 @@ type FoodPhoto = {
   width: number;
   height: number;
   alt: Localized;
-  source?: string;
-  position?: string;
 };
 
-function stockPhoto(name: string, source: string, alt: Localized): FoodPhoto {
-  return { src: `/images/food/${name}.webp`, width: 1200, height: 840, alt, source: `https://unsplash.com/photos/${source}` };
+function foodPhoto(name: string, width: number, height: number, alt: Localized): FoodPhoto {
+  return { src: `/images/food/${name}.webp`, width, height, alt };
 }
 
-export const foodPhotos = {
-  barbecue: stockPhoto("barbecue", "KcJamIfKjEs", {
-    pt: "Carne a grelhar numa mesa de churrasco coreano",
-    en: "Meat cooking on a Korean barbecue table",
-  }),
-  barbecueTable: stockPhoto("barbecue-table", "ylhF5x9otGQ", {
-    pt: "Grelhador coreano com carne e taças de acompanhamentos",
-    en: "Korean grill with meat and bowls of side dishes",
-  }),
-  tabletopGrill: stockPhoto("tabletop-grill", "MEabs6wa-oY", {
-    pt: "Carne a grelhar de perto, com fumo a subir",
-    en: "Close-up of meat grilling with smoke rising",
-  }),
-  grillTongs: stockPhoto("grill-tongs", "GBi9ZdmipYg", {
-    pt: "Pinça a segurar carne sobre as chamas do grelhador",
-    en: "Tongs holding meat over flames on a grill",
-  }),
-  nigiri: stockPhoto("nigiri", "KSAOpM7ECi4", {
-    pt: "Nigiri servido num prato escuro",
-    en: "Nigiri served on a dark plate",
-  }),
-  salmonSushi: stockPhoto("salmon-sushi", "43KGfYCj_9I", {
-    pt: "Seleção de sushi de salmão e rolos numa travessa",
-    en: "Salmon sushi and rolls arranged on a tray",
-  }),
-  sushiChopsticks: stockPhoto("sushi-chopsticks", "WdodX3Giv2w", {
-    pt: "Nigiri de salmão seguro por pauzinhos",
-    en: "Salmon nigiri held with chopsticks",
-  }),
-  sushiPlatters: stockPhoto("sushi-platters", "Avi5cKHSLw8", {
-    pt: "Travessas com diferentes variedades de sushi",
-    en: "Platters with assorted sushi",
-  }),
-  houseSushi: {
-    src: venuePhotos[1].src,
-    width: 1536,
-    height: 2048,
-    alt: sushiPlate,
-    position: "50% 70%",
-  },
-} satisfies Record<string, FoodPhoto>;
+export const marbledSteak = foodPhoto("marbled-steak", 1447, 1087, {
+  pt: "Bife marmoreado",
+  en: "Marbled steak",
+});
 
 export const menuRows: FoodPhoto[][] = [
-  [foodPhotos.grillTongs, foodPhotos.barbecueTable, foodPhotos.tabletopGrill, foodPhotos.barbecue],
-  [foodPhotos.nigiri, foodPhotos.houseSushi, foodPhotos.salmonSushi, foodPhotos.sushiPlatters, foodPhotos.sushiChopsticks],
+  [
+    marbledSteak,
+    foodPhoto("seasoned-meat-slices", 1447, 1087, {
+      pt: "Fatias de carne temperada",
+      en: "Seasoned meat slices",
+    }),
+    foodPhoto("pork-slices", 1536, 1024, {
+      pt: "Fatias de carne de porco",
+      en: "Pork slices",
+    }),
+    foodPhoto("beef-slices", 1536, 1024, {
+      pt: "Fatias de carne de vaca numa travessa preta",
+      en: "Beef slices on a black tray",
+    }),
+    foodPhoto("sesame-meat-slices", 1536, 1024, {
+      pt: "Fatias de carne com sementes de sésamo",
+      en: "Meat slices topped with sesame seeds",
+    }),
+    foodPhoto("scallops", 1536, 1024, {
+      pt: "Duas vieiras",
+      en: "Two scallops",
+    }),
+    foodPhoto("langoustine-on-ice", 1447, 1087, {
+      pt: "Lagostim sobre gelo",
+      en: "Langoustine on ice",
+    }),
+  ],
+  [
+    foodPhoto("salmon-sushi-plate", 1447, 1087, {
+      pt: "Sushi de salmão num prato",
+      en: "Salmon sushi on a plate",
+    }),
+    foodPhoto("five-piece-sushi", 1536, 1024, {
+      pt: "Cinco peças de sushi",
+      en: "Five pieces of sushi",
+    }),
+    foodPhoto("sashimi-with-lime", 1447, 1087, {
+      pt: "Sashimi com guarnição de lima",
+      en: "Sashimi with a lime garnish",
+    }),
+    foodPhoto("sushi-rolls-with-flower", 1447, 1087, {
+      pt: "Rolos de sushi com uma flor comestível",
+      en: "Sushi rolls with an edible flower",
+    }),
+    foodPhoto("salmon-with-roe", 1536, 1024, {
+      pt: "Salmão com ovas",
+      en: "Salmon with roe",
+    }),
+    foodPhoto("DSCF7707", 6864, 5152, {
+      pt: "Sashimi de salmão sobre gelo com pepino e flores",
+      en: "Salmon sashimi on ice with cucumber and flowers",
+    }),
+    foodPhoto("orange-rice-cakes", 1447, 1087, {
+      pt: "Bolinhos de arroz com molho alaranjado",
+      en: "Rice cakes in an orange sauce",
+    }),
+    foodPhoto("yellow-shumai", 1447, 1087, {
+      pt: "Shumai amarelos",
+      en: "Yellow shumai dumplings",
+    }),
+    foodPhoto("pistachio-dessert", 1536, 1024, {
+      pt: "Sobremesa branca com molho de pistácio",
+      en: "White dessert with pistachio sauce",
+    }),
+  ],
 ];
+
+export const sectionEmbers = {
+  arc: { src: "/images/hoshikuzu-embers-right-arc.webp", width: 2172, height: 275, sizes: "(max-width: 40rem) 111vw, (min-width: 67rem) 67rem, 100vw" },
+  drift: { src: "/images/hoshikuzu-embers-edge-drift.webp", width: 2172, height: 160, sizes: "(min-width: 96rem) 96rem, 100vw" },
+  clusters: { src: "/images/hoshikuzu-embers-corner-clusters.webp", width: 2172, height: 207, sizes: "(min-width: 90rem) 90rem, 100vw" },
+};

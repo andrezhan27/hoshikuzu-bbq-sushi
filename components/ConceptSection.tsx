@@ -1,10 +1,12 @@
 import { assets } from "@/lib/assets";
 import { copy } from "@/lib/content";
 import { LocalizedImage, Text } from "./LanguageProvider";
+import { SectionEmbers } from "./SectionEmbers";
 
 export function ConceptSection() {
   return (
     <section className="concept-section section-pad" id="conceito" tabIndex={-1} aria-labelledby="concept-title">
+      <SectionEmbers variant="arc" />
       <div className="shell concept-container">
         <div className="concept-layout">
           <div className="concept-copy">

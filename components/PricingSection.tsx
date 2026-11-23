@@ -1,40 +1,46 @@
 import Image from "next/image";
-import { Moon, Sun, Ticket, Utensils } from "lucide-react";
 import { assets } from "@/lib/assets";
 import { copy, prices, pricingConditions, promotionTerms } from "@/lib/content";
 import { Text } from "./LanguageProvider";
-
-const priceIcons = [Sun, Moon, Utensils];
+import { SectionEmbers } from "./SectionEmbers";
 
 export function PricingSection() {
   return (
     <section className="pricing-section section-pad" id="precos" tabIndex={-1} aria-labelledby="pricing-title">
-      <div className="shell pricing-container">
+      <SectionEmbers variant="arc" />
+      <div className="shell feature-container">
         <div className="centered-heading">
           <h2 className="display-title" id="pricing-title"><Text value={copy.pricingTitle} /></h2>
         </div>
-        <ul className="pricing-grid" role="list">
-          {prices.map(({ label, price, details }, index) => {
-            const Icon = priceIcons[index];
-            return (
-              <li key={label.pt} className="price-card">
-                <Icon size={23} strokeWidth={1.5} aria-hidden />
-                <h3><Text value={label} /></h3>
-                <p><Text value={price ?? copy.pricePending} /></p>
-                {details && <p><Text value={details} /></p>}
-              </li>
-            );
-          })}
-        </ul>
+        <table className="pricing-table" aria-labelledby="pricing-title">
+          <thead>
+            <tr>
+              <th scope="col"><Text value={copy.serviceColumn} /></th>
+              <th scope="col"><Text value={copy.priceColumn} /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {prices.map(({ label, price, details }) => (
+              <tr key={label.pt}>
+                <th scope="row">
+                  <Text value={label} />
+                  {details && <small><Text value={details} /></small>}
+                </th>
+                <td><Text value={price ?? copy.pricePending} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         {pricingConditions && <p className="body-copy pricing-conditions"><Text value={pricingConditions} /></p>}
-        <article className="promotion">
-          <div className="promotion-image photo-frame" aria-hidden>
-            <Image src={assets.promotion} alt="" fill sizes="(min-width: 75rem) 600px, (min-width: 51rem) 48vw, 90vw" />
-            <div className="promotion-ticket"><Ticket size={24} strokeWidth={1.4} /></div>
+        <article className="feature-card promotion liquid-glass">
+          <div className="feature-image photo-frame" aria-hidden>
+            <Image src={assets.promotion} alt="" fill sizes="(min-width: 90rem) 730px, (min-width: 51rem) 51vw, 90vw" />
           </div>
-          <div className="promotion-copy">
+          <div className="feature-copy">
             <p className="eyebrow"><Text value={copy.promotionLabel} /></p>
-            <h3><Text value={copy.promotionTitle} /></h3>
+            <h3 className="feature-title">
+              <Text value={copy.promotionTitle} /> <span><Text value={copy.promotionTitleAccent} /></span>
+            </h3>
             {promotionTerms && <p className="body-copy"><Text value={promotionTerms} /></p>}
           </div>
         </article>

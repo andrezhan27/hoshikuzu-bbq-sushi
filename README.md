@@ -16,10 +16,12 @@ Open http://localhost:3000. Run `npm run lint`, `npm run typecheck`, and `npm ru
 ## Edit content
 
 - [Restaurant details and translations](lib/content.ts). Edit the contact details, hours, pricing entries, optional pricing conditions, promotion terms, and sample reviews here. Replace the reviews and set `isSample` to `false` once genuine copy is available.
-- [Photography and credits](lib/assets.ts). The supplied photos and brand artwork are in `public/images`. The HEIC photos have WebP derivatives for browser use. The menu includes the supplied sushi photo and locally bundled Unsplash placeholders, with the original Unsplash source recorded on each stock entry.
+- [Photography](lib/assets.ts). The site uses WebP photos and brand artwork from `public/images`. The menu showcases the supplied food photos from `public/images/food`.
 - [Portuguese metadata](app/layout.tsx). The favicon and social preview use artwork from the supplied logo.
-- Copy `.env.example` to `.env.local` to set `NEXT_PUBLIC_RESERVATION_URL` or `NEXT_PUBLIC_MENU_URL`. The reservation link falls back to the Contact section. The menu link appears above the photo showcase when configured. A menu PDF checked into `public/` can be set as a root-relative URL, for example `/menu.pdf`.
+- Booking buttons open `/reservation`, which embeds the Intelis URL set in `lib/content.ts`. Copy `.env.example` to `.env.local` to set `NEXT_PUBLIC_MENU_URL`. The menu link appears above the photo showcase when configured. A menu PDF checked into `public/` can be set as a root-relative URL, for example `/menu.pdf`.
+
+- Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` on the server to render the legal links. The key needs read access to `terms_and_conditions_url` and `privacy_policy_url` in `restaurants` for the row with `id = hoshikuzu`. The site omits unavailable links and refreshes successful results every five minutes.
 
 ## Deploy
 
-Push the project to GitHub and import it in Vercel as a Next.js project using Node.js 22. Add any optional environment variables and deploy. Vercel's production URL is used for the social preview metadata.
+Push the project to GitHub and import it in Vercel as a Next.js project using Node.js 22. Add any optional environment variables before building. Social preview URLs default to Vercel's production URL. Set `SITE_URL` to the full public origin (for example, `https://www.example.com`) to use a specific domain or deploy on another Node.js host.

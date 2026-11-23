@@ -1,21 +1,12 @@
 "use client";
 
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import Link from "next/link";
+import { CalendarDays } from "lucide-react";
 import { Text } from "./LanguageProvider";
 import { bookingHref, copy } from "@/lib/content";
 
-export function FlameDrift({ children }: { children: ReactNode }) {
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, (scroll) => {
-    if (!scroll || typeof window === "undefined") return 0;
-    return Math.min(1, Math.max(0, scroll / (window.innerHeight * 0.85))) * 24;
-  });
-  return <motion.div className="hero-flames" style={{ y }} aria-hidden>{children}</motion.div>;
-}
-
-export function BookingButton() {
+export function BookingButton({ withCalendar = false }: { withCalendar?: boolean }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const spring = { stiffness: 330, damping: 23 };
@@ -23,7 +14,7 @@ export function BookingButton() {
   const visualY = useSpring(y, spring);
 
   return (
-    <a
+    <Link
       href={bookingHref}
       className="button button-magnetic"
       onPointerMove={(event) => {
@@ -34,10 +25,10 @@ export function BookingButton() {
       }}
       onPointerLeave={() => { x.set(0); y.set(0); }}
     >
-      <motion.span className="button-face" style={{ x: visualX, y: visualY }}>
+      <motion.span className="button-face liquid-glass glass-accent" style={{ x: visualX, y: visualY }}>
+        {withCalendar && <CalendarDays size={17} aria-hidden />}
         <Text value={copy.book} />
-        <ArrowUpRight size={16} aria-hidden />
       </motion.span>
-    </a>
+    </Link>
   );
 }
