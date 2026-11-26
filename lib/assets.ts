@@ -1,3 +1,10 @@
+import entrance from "@/public/images/entrance.webp";
+import heroDesktop from "@/public/images/hero-desktop-v2.webp";
+import heroMobile from "@/public/images/hero-mobile-v2.webp";
+import space2 from "@/public/images/space-2.webp";
+import space4 from "@/public/images/space-4.webp";
+import space5 from "@/public/images/space-5.webp";
+import space9 from "@/public/images/space-9.webp";
 import type { Localized } from "./content";
 
 export const assets = {
@@ -6,9 +13,9 @@ export const assets = {
   logo: "/images/hoshikuzu-logo-white.webp",
   lockup: "/images/hoshikuzu-lockup-white.webp",
   embers: "/images/hoshikuzu-embers.webp",
-  entrance: "/images/entrance.webp",
-  hero: "/images/space-1.webp",
-  heroMobile: "/images/hero-mobile.webp",
+  entrance: entrance.src,
+  heroDesktop: heroDesktop.src,
+  heroMobile: heroMobile.src,
   review: "/images/review-section.webp",
   promotion: "/images/hoshikuzu-raspadinha-promo.webp",
   socialPreview: "/images/hoshikuzu-social-white.webp",
@@ -32,25 +39,33 @@ const roundLights = {
   pt: "Luzes redondas sobre mesas pretas com grelhadores",
   en: "Round lights over black tables with built-in grills",
 };
-const sushiPlate = {
-  pt: "Três peças de sushi num prato claro sobre uma mesa preta",
-  en: "Three pieces of sushi on a light plate over a black table",
-};
-
 export const venuePhotos: VenuePhoto[] = [
   { src: "/images/space-1.webp", position: "50% 69%", alt: booths },
-  { src: "/images/space-2.webp", position: "50% 68%", alt: sushiPlate, desktopOnly: true },
+  {
+    src: space2.src,
+    position: "50% 50%",
+    alt: { pt: "Logótipo iluminado na parede junto a plantas e figuras decorativas", en: "Illuminated wall logo beside plants and decorative figures" },
+    desktopOnly: true,
+  },
   {
     src: "/images/space-3.webp",
     position: "50% 67%",
     alt: { pt: "Mesa preparada entre dois bancos em terracota", en: "A set table between two terracotta booths" },
   },
-  { src: "/images/space-4.webp", position: "50% 54%", alt: goldDetails },
-  { src: "/images/space-5.webp", position: "50% 62%", alt: aisle },
+  {
+    src: space4.src,
+    position: "50% 54%",
+    alt: { pt: "Mesa posta com grelhador entre bancos cor de laranja", en: "Set table with a built-in grill between orange booths" },
+  },
+  { src: space5.src, position: "50% 62%", alt: booths },
   { src: "/images/space-6.webp", position: "50% 56%", alt: roundLights },
   { src: "/images/space-7.webp", position: "50% 45%", alt: goldDetails },
   { src: "/images/space-8.webp", position: "50% 70%", alt: aisle },
-  { src: "/images/space-9.webp", position: "50% 66%", alt: roundLights },
+  {
+    src: space9.src,
+    position: "50% 45%",
+    alt: { pt: "Balcão da caixa com torneiras de cerveja", en: "Checkout counter with beer taps" },
+  },
 ];
 
 type FoodPhoto = {

@@ -268,12 +268,6 @@ button { cursor: pointer; }
 .home-header {
   position: fixed;
   inset-inline: 0;
-  transition: transform 200ms ease, opacity 200ms ease;
-}
-.home-header[data-visible="false"]:not(:has(:focus-visible)) {
-  transform: translateY(-105%);
-  opacity: 0;
-  pointer-events: none;
 }
 .mobile-booking { display: none; }
 @media (max-width: 65.999rem) {
@@ -358,16 +352,19 @@ button { cursor: pointer; }
   display: grid;
   place-items: center;
   min-height: 100svh;
-  padding: 2.75rem var(--gutter) clamp(6.5rem, 19svh, 12rem);
+  padding: var(--nav-height) var(--gutter) clamp(6.5rem, 19svh, 12rem);
   overflow: hidden;
   background: var(--hero-black);
 }
 .hero-photo, .hero-shade, .hero-embers { position: absolute; inset: 0; pointer-events: none; }
-.hero-photo img { object-fit: cover; object-position: 50% 100%; filter: saturate(0.83); }
+.hero-photo img { object-fit: cover; filter: saturate(0.83); }
 .hero-shade {
-  background:
-    radial-gradient(ellipse at 0% 100%, rgb(155 64 23 / 34%), transparent 40%),
-    linear-gradient(180deg, rgb(4 4 3 / 68%), rgb(4 4 3 / 55%) 42%, rgb(4 4 3 / 25%) 76%, rgb(4 4 3 / 86%));
+  background-color: rgb(4 4 3 / 72%);
+  background-image: radial-gradient(
+    ellipse clamp(19rem, 48vw, 48rem) clamp(13rem, 23vw, 23rem) at 8% 96%,
+    rgb(155 64 23 / 38%),
+    transparent
+  );
 }
 .hero-shade::after {
   content: "";
@@ -378,26 +375,40 @@ button { cursor: pointer; }
 }
 .hero-embers img { position: absolute; bottom: -0.4rem; left: -17%; width: 155%; max-width: none; height: auto; }
 .hero-content { position: relative; display: grid; justify-items: center; text-align: center; }
-.hero-mark {
-  display: grid;
-  place-items: center;
-  width: clamp(7.25rem, 36vw, 10.875rem);
-  aspect-ratio: 1;
-  border: 1px solid var(--ivory);
-  border-radius: 50%;
-  background: rgb(8 8 7 / 16%);
+.hero-logo {
+  width: clamp(8.75rem, 44vw, 13.25rem);
+  height: auto;
   margin-bottom: clamp(0.9rem, 2.2vw, 1.25rem);
+  filter: drop-shadow(0.4px 0.4px var(--ivory)) drop-shadow(-0.4px -0.4px var(--ivory));
 }
-.hero-mark img { width: 77%; height: auto; }
 .hero-descriptor {
   margin-block: 0.85rem clamp(1.45rem, 5vw, 2.1rem);
   color: #d6c7b8;
-  font-size: clamp(1rem, 4.4vw, 1.24rem);
-  font-weight: 500;
-  letter-spacing: 0.075em;
+  font-size: clamp(1rem, 4.1vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.065em;
+  text-wrap: balance;
   text-transform: uppercase;
 }
-.hero-content > .button-magnetic { width: clamp(8rem, 36vw, 9.75rem); }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem clamp(0.7rem, 4vw, 1.65rem);
+}
+.hero-actions > .button-magnetic { width: clamp(8rem, 36vw, 9.75rem); }
+.hero-menu-link {
+  display: inline-flex;
+  min-height: 3.125rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline: 0.35rem;
+  color: var(--ivory);
+  font-weight: 700;
+}
+.hero-menu-link svg, .hero-menu-link:hover { color: var(--gold-light); }
 .hero-content .button-face {
   padding-inline: 0.5rem;
   font-size: 0.75rem;
@@ -414,32 +425,9 @@ button { cursor: pointer; }
   background-color: #29221b;
 }
 
-@media (width < 48rem) {
-  .hero-mark {
-    position: relative;
-    border-color: transparent;
-    background: transparent;
-  }
-  .hero-mark::before {
-    content: "";
-    position: absolute;
-    inset: 5%;
-    border: 1px solid rgb(255 249 241 / 35%);
-    border-radius: inherit;
-    background: rgb(8 8 7 / 16%);
-  }
-  .hero-mark img { position: relative; }
-}
-
 @media (min-width: 48rem) {
-  .hero-photo img { object-position: 50% 96%; }
-  .hero-shade {
-    background:
-      radial-gradient(ellipse at 0% 109%, rgb(146 62 24 / 47%), transparent 34%),
-      linear-gradient(90deg, rgb(4 4 3 / 94%), rgb(4 4 3 / 57%) 49%, rgb(4 4 3 / 25%)),
-      linear-gradient(180deg, rgb(4 4 3 / 75%), rgb(4 4 3 / 22%) 43%, rgb(4 4 3 / 31%) 81%, rgb(4 4 3 / 85%));
-  }
   .hero-embers img { width: 72%; left: -4%; }
+  .concept-section { padding-block-start: clamp(2.5rem, 5svh, 4rem); }
 }
 
 @media (max-width: 22rem) {
@@ -633,7 +621,7 @@ button { cursor: pointer; }
   text-transform: uppercase;
 }
 .pricing-table tbody th { font-size: clamp(1rem, 2vw, 1.17rem); font-weight: 500; }
-.pricing-table tr > :last-child { text-align: end; }
+.pricing-table tr > :not(:first-child) { text-align: end; }
 .pricing-table td { color: var(--gold-light); font-size: 1.15rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pricing-table small { display: block; color: var(--muted); font-weight: 400; }
 .pricing-conditions { margin: 1.2rem auto 0; text-align: center; }

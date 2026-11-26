@@ -64,14 +64,13 @@ export function Navbar({ onReservationPage = false }: { onReservationPage?: bool
     <>
       <header
         className={`site-header liquid-glass glass-navigation${onReservationPage ? "" : " home-header"}`}
-        data-visible={onReservationPage || scrolled || open}
         ref={root}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }}
       >
         <a href={homeTarget("#inicio")} className="brand-link" aria-label={copy.home[language]} onClick={() => followAnchor(homeTarget("#inicio"))}>
-          <Image src={assets.lockup} alt="" width={404} height={80} sizes="9.5rem" loading={onReservationPage ? "eager" : "lazy"} />
+          <Image src={assets.lockup} alt="" width={404} height={80} sizes="9.5rem" loading="eager" />
         </a>
 
         <nav className="desktop-nav" aria-label={copy.navigation[language]}>

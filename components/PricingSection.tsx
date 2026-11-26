@@ -16,17 +16,22 @@ export function PricingSection() {
           <thead>
             <tr>
               <th scope="col"><Text value={copy.serviceColumn} /></th>
-              <th scope="col"><Text value={copy.priceColumn} /></th>
+              <th scope="col"><Text value={copy.adultColumn} /></th>
+              <th scope="col">
+                <Text value={copy.childColumn} />
+                <small><Text value={copy.childAgeRange} /></small>
+              </th>
             </tr>
           </thead>
           <tbody>
-            {prices.map(({ label, price, details }) => (
+            {prices.map(({ label, adultPrice, childPrice, details }) => (
               <tr key={label.pt}>
                 <th scope="row">
                   <Text value={label} />
                   {details && <small><Text value={details} /></small>}
                 </th>
-                <td><Text value={price ?? copy.pricePending} /></td>
+                <td><Text value={adultPrice} /></td>
+                <td><Text value={childPrice} /></td>
               </tr>
             ))}
           </tbody>

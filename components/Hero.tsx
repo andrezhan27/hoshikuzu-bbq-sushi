@@ -1,11 +1,12 @@
 import Image, { getImageProps } from "next/image";
+import { ArrowDown } from "lucide-react";
 import { assets } from "@/lib/assets";
 import { copy, restaurant } from "@/lib/content";
 import { Text } from "./LanguageProvider";
 import { BookingButton } from "./HeroMotion";
 
 const heroImageProps = { alt: "", fill: true, sizes: "100vw" };
-const { props: desktopPhoto } = getImageProps({ ...heroImageProps, src: assets.hero });
+const { props: desktopPhoto } = getImageProps({ ...heroImageProps, src: assets.heroDesktop });
 const { props: mobilePhoto } = getImageProps({ ...heroImageProps, src: assets.heroMobile });
 
 export function Hero() {
@@ -20,11 +21,15 @@ export function Hero() {
         <Image src={assets.embers} alt="" width={2172} height={724} sizes="(min-width: 48rem) 72vw, 155vw" />
       </div>
       <div className="hero-content">
-        <div className="hero-mark">
-          <Image src={assets.logo} alt={restaurant.name} width={466} height={277} sizes="clamp(5.58rem, 27.72vw, 8.37rem)" loading="eager" />
-        </div>
+        <Image className="hero-logo" src={assets.logo} alt={restaurant.name} width={466} height={277} sizes="clamp(8.75rem, 44vw, 13.25rem)" loading="eager" />
         <h1 id="hero-title" className="hero-descriptor"><Text value={copy.heroTitle} /></h1>
-        <BookingButton />
+        <div className="hero-actions">
+          <BookingButton />
+          <a className="hero-menu-link" href="#menu">
+            <Text value={copy.viewMenu} />
+            <ArrowDown size={18} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

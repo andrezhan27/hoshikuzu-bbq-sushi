@@ -59,8 +59,8 @@ export const copy = {
     en: "Hoshikuzu moved from Porto to Abóboda. Korean barbecue cooks on the tabletop grill, plates of sushi make their way around, and everyone gets to choose what to try next.",
   },
   conceptImage: {
-    pt: "Entrada do Hoshikuzu, com um arco metálico e painéis em terracota",
-    en: "Hoshikuzu entrance with a metal arch and terracotta panels",
+    pt: "Entrada do Hoshikuzu à noite, com o arco e o logótipo iluminados",
+    en: "Hoshikuzu entrance at night with its illuminated arch and logo",
   },
   spaceTitle: { pt: "À volta da mesa", en: "Around the table" },
   spaceBody: {
@@ -86,8 +86,9 @@ export const copy = {
 
   pricingTitle: { pt: "Preços por serviço", en: "Prices by service" },
   serviceColumn: { pt: "Serviço", en: "Service" },
-  priceColumn: { pt: "Preço", en: "Price" },
-  pricePending: { pt: "Preço a confirmar", en: "Price to be confirmed" },
+  adultColumn: { pt: "Adultos", en: "Adults" },
+  childColumn: { pt: "Crianças", en: "Children" },
+  childAgeRange: { pt: "4–10 anos", en: "Ages 4–10" },
   promotionLabel: { pt: "Promoção no restaurante", en: "In-restaurant promotion" },
   promotionTitle: { pt: "Uma raspadinha grátis", en: "A free scratch card" },
   promotionTitleAccent: { pt: "na sua visita", en: "when you visit" },
@@ -111,14 +112,20 @@ export const navigation = [
   { href: "#contactos", label: copy.contact },
 ];
 
-type PricingEntry = { label: Localized; price: Localized | null; details?: Localized };
-
-const currentPrice: Localized = { pt: "25,95 €", en: "€25.95" };
+type PricingEntry = { label: Localized; adultPrice: Localized; childPrice: Localized; details?: Localized };
 
 export const prices: PricingEntry[] = [
-  { label: { pt: "Almoço de segunda a sexta", en: "Monday–Friday lunch" }, price: currentPrice },
-  { label: { pt: "Jantar", en: "Dinner" }, price: currentPrice },
-  { label: { pt: "Fim de semana", en: "Weekend" }, price: currentPrice },
+  {
+    label: { pt: "Almoço de segunda a sexta", en: "Monday–Friday lunch" },
+    details: { pt: "Exceto feriados", en: "Excluding public holidays" },
+    adultPrice: { pt: "18,95 €", en: "€18.95" },
+    childPrice: { pt: "10,95 €", en: "€10.95" },
+  },
+  {
+    label: { pt: "Jantares, fins de semana e feriados", en: "Dinners, weekends and public holidays" },
+    adultPrice: { pt: "26,95 €", en: "€26.95" },
+    childPrice: { pt: "14,95 €", en: "€14.95" },
+  },
 ];
 
 export const pricingConditions: Localized | null = null;
