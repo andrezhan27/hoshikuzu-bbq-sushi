@@ -24,6 +24,7 @@ export const restaurant = {
 };
 
 export const bookingHref = "/reservation";
+export const menuHref = "/menu";
 
 export const copy = {
   skip: { pt: "Saltar para o conteúdo", en: "Skip to content" },
@@ -107,7 +108,7 @@ export const copy = {
 export const navigation = [
   { href: "#conceito", label: copy.concept },
   { href: "#espaco", label: copy.space },
-  { href: "#menu", label: copy.menu },
+  { href: menuHref, label: copy.menu },
   { href: "#precos", label: copy.pricing },
   { href: "#contactos", label: copy.contact },
 ];

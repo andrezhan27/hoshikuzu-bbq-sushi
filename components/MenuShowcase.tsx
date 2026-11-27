@@ -2,9 +2,11 @@
 
 import { animate } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, type PointerEvent, type WheelEvent } from "react";
 import { menuRows } from "@/lib/assets";
-import { copy, restaurant } from "@/lib/content";
+import { copy, menuHref } from "@/lib/content";
 import { Text, useLanguage } from "./LanguageProvider";
 import { SectionEmbers } from "./SectionEmbers";
 
@@ -258,7 +260,10 @@ export function MenuShowcase() {
           <h2 className="display-title" id="menu-title"><Text value={copy.menuTitle} /></h2>
           <p className="body-copy"><Text value={copy.menuBody} /></p>
         </div>
-        {restaurant.menuUrl && <a className="button liquid-glass" href={restaurant.menuUrl}><Text value={copy.viewMenu} /></a>}
+        <Link className="button button-outline" href={menuHref}>
+          <Text value={copy.viewMenu} />
+          <ArrowRight size={17} strokeWidth={1.6} aria-hidden />
+        </Link>
       </div>
       <div className="menu-rows">
         {menuRows.map((photos, row) => <MenuRow key={row} photos={photos} row={row} />)}

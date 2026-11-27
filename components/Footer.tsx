@@ -2,21 +2,22 @@
 
 import Image from "next/image";
 import { assets } from "@/lib/assets";
-import { copy, navigation, restaurant } from "@/lib/content";
+import { copy, menuHref, navigation, restaurant } from "@/lib/content";
 import type { RestaurantLegalLinks } from "@/lib/restaurant-legal";
 import { useLanguage } from "./LanguageProvider";
 
-export function Footer({ legalLinks }: { legalLinks: RestaurantLegalLinks }) {
+export function Footer({ legalLinks, onMenuPage = false }: { legalLinks: RestaurantLegalLinks; onMenuPage?: boolean }) {
   const { language } = useLanguage();
+  const homeTarget = (href: string) => onMenuPage && href.startsWith("#") ? `/${href}` : href;
   return (
     <footer className="site-footer">
       <div className="shell footer-inner">
-        <a className="brand-link" href="#inicio" aria-label={copy.home[language]}>
+        <a className="brand-link" href={homeTarget("#inicio")} aria-label={copy.home[language]}>
           <Image src={assets.lockup} alt="" width={404} height={80} sizes="9.5rem" />
         </a>
         <nav aria-label={copy.footerNavigation[language]}>
-          {navigation.map(({ href, label }) => <a key={href} href={href}>{label[language]}</a>)}
-          <a href="#opinioes">{copy.reviews[language]}</a>
+          {navigation.map(({ href, label }) => <a key={href} href={homeTarget(href)} aria-current={onMenuPage && href === menuHref ? "page" : undefined}>{label[language]}</a>)}
+          <a href={homeTarget("#opinioes")}>{copy.reviews[language]}</a>
         </nav>
         <address>
           <span>{restaurant.address}</span>

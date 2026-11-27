@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={locales.pt} className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html lang={locales.pt} data-scroll-behavior="smooth" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body><LanguageProvider>{children}</LanguageProvider></body>
     </html>
   );

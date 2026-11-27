@@ -1,9 +1,10 @@
 import Image, { getImageProps } from "next/image";
-import { ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { assets } from "@/lib/assets";
-import { copy, restaurant } from "@/lib/content";
+import { copy, menuHref, restaurant } from "@/lib/content";
 import { Text } from "./LanguageProvider";
-import { BookingButton } from "./HeroMotion";
+import { BookingButton } from "./BookingButton";
 
 const heroImageProps = { alt: "", fill: true, sizes: "100vw" };
 const { props: desktopPhoto } = getImageProps({ ...heroImageProps, src: assets.heroDesktop });
@@ -25,10 +26,10 @@ export function Hero() {
         <h1 id="hero-title" className="hero-descriptor"><Text value={copy.heroTitle} /></h1>
         <div className="hero-actions">
           <BookingButton />
-          <a className="hero-menu-link" href="#menu">
+          <Link className="button button-outline" href={menuHref}>
             <Text value={copy.viewMenu} />
-            <ArrowDown size={18} aria-hidden="true" />
-          </a>
+            <ArrowRight size={17} strokeWidth={1.6} aria-hidden />
+          </Link>
         </div>
       </div>
     </section>

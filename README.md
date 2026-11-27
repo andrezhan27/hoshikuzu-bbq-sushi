@@ -16,9 +16,10 @@ Open http://localhost:3000. Run `npm run lint`, `npm run typecheck`, and `npm ru
 ## Edit content
 
 - [Restaurant details and translations](lib/content.ts). Edit the contact details, hours, pricing entries, optional pricing conditions, promotion terms, and sample reviews here. Replace the reviews and set `isSample` to `false` once genuine copy is available.
-- [Photography](lib/assets.ts). The site uses WebP photos and brand artwork from `public/images`. The menu showcases the supplied food photos from `public/images/food`.
+- [Photography](lib/assets.ts). The site uses WebP photos and brand artwork from `public/images`. The homepage showcase uses `public/images/food`.
+- [Menu categories and dishes](lib/menu.ts). Edit the Portuguese and English names, category order, and optional dish details here. The `/menu` page uses the supplied photos in `public/images/menu-charcoal`.
 - [Portuguese metadata](app/layout.tsx). The favicon and social preview use artwork from the supplied logo.
-- Booking buttons open `/reservation`, which embeds the Intelis URL set in `lib/content.ts`. Copy `.env.example` to `.env.local` to set `NEXT_PUBLIC_MENU_URL`. The menu link appears above the photo showcase when configured. A menu PDF checked into `public/` can be set as a root-relative URL, for example `/menu.pdf`.
+- Booking buttons open `/reservation`, which embeds the Intelis URL set in `lib/content.ts`. Set `NEXT_PUBLIC_MENU_URL` to add a menu document link at the bottom of `/menu`. For a PDF in `public/`, use a root-relative URL such as `/menu.pdf`.
 
 - Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` on the server to render the legal links. The key needs read access to `terms_and_conditions_url` and `privacy_policy_url` in `restaurants` for the row with `id = hoshikuzu`. The site omits unavailable links and refreshes successful results every five minutes.
 

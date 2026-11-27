@@ -58,8 +58,8 @@ export function ContactSection() {
         <aside className="social-card">
           <h3><Text value={copy.socials} /></h3>
           <div className="social-links">
-            <a className="liquid-glass" href={restaurant.instagram}><Instagram size={25} aria-hidden /><span><Text value={copy.instagram} /></span></a>
-            <a className="liquid-glass" href={restaurant.tiktok}><Music2 size={25} aria-hidden /><span><Text value={copy.tiktok} /></span></a>
+            <a href={restaurant.instagram}><Instagram size={25} aria-hidden /><span><Text value={copy.instagram} /></span></a>
+            <a href={restaurant.tiktok}><Music2 size={25} aria-hidden /><span><Text value={copy.tiktok} /></span></a>
           </div>
         </aside>
       </div>

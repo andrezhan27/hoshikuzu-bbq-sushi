@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { marbledSteak } from "@/lib/assets";
 import { copy } from "@/lib/content";
-import { BookingButton } from "./HeroMotion";
+import { BookingButton } from "./BookingButton";
 import { Text } from "./LanguageProvider";
 import { SectionEmbers } from "./SectionEmbers";
 
@@ -19,7 +19,7 @@ export function BookingSection() {
             <h2 className="feature-title" id="booking-title">
               <Text value={copy.bookingTitle} /> <span><Text value={copy.bookingLocation} /></span>
             </h2>
-            <BookingButton withCalendar />
+            <BookingButton />
           </div>
         </div>
       </div>
