@@ -9,7 +9,7 @@ type DishDetails = {
   alt?: Localized;
 };
 
-export type MenuDish = DishDetails & { photo: number; name: Localized };
+export type MenuDish = DishDetails & { photo?: number; name: Localized };
 
 export type MenuCategory = {
   id: string;
@@ -105,15 +105,6 @@ export const menuGroups: MenuGroup[] = [
         ],
       },
       {
-        id: "marisco",
-        name: { pt: "Marisco", en: "Shellfish" },
-        dishes: [
-          dish(7582, "Camarão para a grelha", "Prawns for the grill", { photoVersion: 2 }),
-          dish(7532, "Vieiras na concha", "Scallops on the shell"),
-          dish(7714, "Lagostim sobre gelo", "Langoustine on ice"),
-        ],
-      },
-      {
         id: "legumes",
         name: { pt: "Legumes para a grelha", en: "Vegetables for the grill" },
         dishes: [
@@ -131,15 +122,18 @@ export const menuGroups: MenuGroup[] = [
     categories: [
       {
         id: "sashimi",
-        name: { pt: "Sashimi", en: "Sashimi" },
-        description: { pt: "Peixe em fatias, servido sobre gelo.", en: "Sliced fish presented on ice." },
+        name: { pt: "Sashimi e marisco", en: "Sashimi & Sea Food" },
+        description: { pt: "Peixe em fatias sobre gelo e uma seleção de marisco.", en: "Sliced fish served on ice and a selection of shellfish." },
         dishes: [
           dish(7707, "Sashimi de salmão", "Salmon sashimi", {
             alt: { pt: "Fatias de salmão sobre gelo com pepino e uma flor amarela", en: "Slices of salmon over ice with cucumber and a yellow flower" },
           }),
           dish(7704, "Sashimi de atum", "Tuna sashimi"),
           dish(7712, "Sashimi de peixe branco", "White fish sashimi"),
-          dish(7713, "Sashimi em fatias finas", "Thin-cut sashimi"),
+          dish(7582, "Camarão para a grelha", "Prawns for the grill", { photoVersion: 2 }),
+          dish(7532, "Vieiras na concha", "Scallops on the shell"),
+          dish(7714, "Lagostim sobre gelo", "Langoustine on ice"),
+          { name: { pt: "Sashimi em fatias finas", en: "Thin-cut sashimi" } },
         ],
       },
       {

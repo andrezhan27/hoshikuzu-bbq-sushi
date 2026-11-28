@@ -31,22 +31,25 @@ const dishSizes = [
   "calc((100vw - 376px) / 3)",
 ].join(", ");
 
-function DishCard({ dish, category, eager }: { dish: MenuDish; category: MenuCategory["name"]; eager: boolean }) {
+function DishCard({ dish, category, eager }: { dish: MenuDish; category: MenuCategory; eager: boolean }) {
   const photoVersionSuffix = dish.photoVersion ? `-v${dish.photoVersion}` : "";
 
   return (
-    <li>
-      <div className="photo-frame menu-dish-photo">
-        <LocalizedImage
-          src={`/images/menu-charcoal/DSCF${dish.photo}${photoVersionSuffix}.webp`}
-          alt={dish.alt ?? dish.name}
-          fill
-          sizes={dishSizes}
-          loading={eager ? "eager" : "lazy"}
-        />
+    <li className={dish.photo ? undefined : "menu-dish-text"}>
+      <div className={dish.photo ? "photo-frame menu-dish-photo" : undefined}>
+        {dish.photo && (
+          <LocalizedImage
+            src={`/images/menu-charcoal/DSCF${dish.photo}${photoVersionSuffix}.webp`}
+            alt={dish.alt ?? dish.name}
+            fill
+            sizes={dishSizes}
+            quality={category.id === "nigiri" ? 85 : undefined}
+            loading={eager ? "eager" : "lazy"}
+          />
+        )}
         {dish.isNew && <span className="menu-dish-badge"><Text value={menuCopy.newDish} /></span>}
         <div className="menu-dish-caption">
-          <p className="menu-kicker"><Text value={category} /></p>
+          {dish.photo && <p className="menu-kicker"><Text value={category.name} /></p>}
           <h3><Text value={dish.name} /></h3>
         </div>
       </div>
@@ -89,7 +92,7 @@ export default async function MenuPage() {
                 </header>
                 <ul className="menu-dish-grid" role="list">
                   {category.dishes.map((dish, dishIndex) => (
-                    <DishCard key={dish.photo} dish={dish} category={category.name} eager={index === 0 && dishIndex < 3} />
+                    <DishCard key={dish.photo ?? dish.name.pt} dish={dish} category={category} eager={index === 0 && dishIndex < 3} />
                   ))}
                 </ul>
               </section>
