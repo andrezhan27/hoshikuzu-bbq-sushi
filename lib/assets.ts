@@ -75,11 +75,15 @@ type FoodPhoto = {
   alt: Localized;
 };
 
-function foodPhoto(name: string, width: number, height: number, alt: Localized): FoodPhoto {
-  return { src: `/images/food/${name}.webp`, width, height, alt };
+export function menuPhotoSrc(photo: number) {
+  return `/images/menu-charcoal-v2/DSCF${photo}.webp`;
 }
 
-export const marbledSteak = foodPhoto("marbled-steak", 1447, 1087, {
+function foodPhoto(photo: number, height: number, alt: Localized): FoodPhoto {
+  return { src: menuPhotoSrc(photo), width: 1440, height, alt };
+}
+
+export const marbledSteak = foodPhoto(7586, 1081, {
   pt: "Bife marmoreado",
   en: "Marbled steak",
 });
@@ -87,65 +91,65 @@ export const marbledSteak = foodPhoto("marbled-steak", 1447, 1087, {
 export const menuRows: FoodPhoto[][] = [
   [
     marbledSteak,
-    foodPhoto("seasoned-meat-slices", 1447, 1087, {
+    foodPhoto(7524, 1081, {
       pt: "Fatias de carne temperada",
       en: "Seasoned meat slices",
     }),
-    foodPhoto("pork-slices", 1536, 1024, {
+    foodPhoto(7491, 960, {
       pt: "Fatias de carne de porco",
       en: "Pork slices",
     }),
-    foodPhoto("beef-slices", 1536, 1024, {
+    foodPhoto(7580, 960, {
       pt: "Fatias de carne de vaca numa travessa preta",
       en: "Beef slices on a black tray",
     }),
-    foodPhoto("sesame-meat-slices", 1536, 1024, {
+    foodPhoto(7516, 960, {
       pt: "Fatias de carne com sementes de sésamo",
       en: "Meat slices topped with sesame seeds",
     }),
-    foodPhoto("scallops", 1536, 1024, {
+    foodPhoto(7532, 960, {
       pt: "Duas vieiras",
       en: "Two scallops",
     }),
-    foodPhoto("langoustine-on-ice", 1447, 1087, {
+    foodPhoto(7714, 1081, {
       pt: "Lagostim sobre gelo",
       en: "Langoustine on ice",
     }),
   ],
   [
-    foodPhoto("salmon-sushi-plate", 1447, 1087, {
-      pt: "Sushi de salmão num prato",
-      en: "Salmon sushi on a plate",
+    foodPhoto(7708, 1081, {
+      pt: "Taco de sushi com peixe picado e flores",
+      en: "Sushi taco with diced fish and flowers",
     }),
-    foodPhoto("five-piece-sushi", 1536, 1024, {
-      pt: "Cinco peças de sushi",
-      en: "Five pieces of sushi",
-    }),
-    foodPhoto("sashimi-with-lime", 1447, 1087, {
+    foodPhoto(7712, 1081, {
       pt: "Sashimi com guarnição de lima",
       en: "Sashimi with a lime garnish",
     }),
-    foodPhoto("sushi-rolls-with-flower", 1447, 1087, {
+    foodPhoto(7647, 1081, {
       pt: "Rolos de sushi com uma flor comestível",
       en: "Sushi rolls with an edible flower",
     }),
-    foodPhoto("salmon-with-roe", 1536, 1024, {
+    foodPhoto(7530, 960, {
       pt: "Salmão com ovas",
       en: "Salmon with roe",
     }),
-    foodPhoto("DSCF7707", 6864, 5152, {
+    foodPhoto(7707, 1081, {
       pt: "Sashimi de salmão sobre gelo com pepino e flores",
       en: "Salmon sashimi on ice with cucumber and flowers",
     }),
-    foodPhoto("orange-rice-cakes", 1447, 1087, {
+    foodPhoto(7485, 1081, {
       pt: "Bolinhos de arroz com molho alaranjado",
       en: "Rice cakes in an orange sauce",
     }),
-    foodPhoto("yellow-shumai", 1447, 1087, {
+    foodPhoto(7565, 1081, {
       pt: "Shumai amarelos",
       en: "Yellow shumai dumplings",
     }),
-    foodPhoto("pistachio-dessert", 1536, 1024, {
+    foodPhoto(7465, 1081, {
+      pt: "Rolinhos crocantes de camarão",
+      en: "Crispy prawn rolls",
+    }),
+    foodPhoto(7429, 960, {
       pt: "Sobremesa branca com molho de pistácio",
       en: "White dessert with pistachio sauce",
     }),

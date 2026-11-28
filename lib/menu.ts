@@ -1,7 +1,6 @@
 import type { Localized } from "./content";
 
 type DishDetails = {
-  photoVersion?: number;
   description?: Localized;
   dietary?: Localized;
   price?: Localized;
@@ -42,7 +41,7 @@ export const menuGroups: MenuGroup[] = [
             alt: { pt: "Bolinhos de arroz num molho vermelho brilhante, servidos numa taça escura", en: "Rice cakes in a glossy red sauce, served in a dark bowl" },
           }),
           dish(7477, "Tempura mista", "Mixed tempura"),
-          dish(7527, "Camarão panado", "Breaded prawns", { photoVersion: 2 }),
+          dish(7527, "Camarão panado", "Breaded prawns"),
           dish(7462, "Rolinhos crocantes", "Crispy rolls"),
           dish(7550, "Crepes fritos", "Fried spring rolls"),
           dish(7545, "Takoyaki", "Takoyaki"),
@@ -74,44 +73,7 @@ export const menuGroups: MenuGroup[] = [
           dish(7539, "Carpaccio de peixe branco", "White fish carpaccio"),
           dish(7553, "Salmão em molho cítrico", "Salmon in a citrus-style dressing"),
           dish(7512, "Tostas com peixe e legumes", "Crisp bites with fish and vegetables"),
-          dish(7519, "Salmão braseado em fatias", "Sliced seared salmon", { photoVersion: 2 }),
-        ],
-      },
-    ],
-  },
-  {
-    id: "bbq",
-    name: { pt: "BBQ coreano", en: "Korean BBQ" },
-    categories: [
-      {
-        id: "carnes",
-        name: { pt: "Carnes para a grelha", en: "Meats for the grill" },
-        description: { pt: "Cortes e marinados para grelhar à mesa.", en: "Cuts and marinated meats to cook on your tabletop grill." },
-        dishes: [
-          dish(7586, "Bife marmoreado", "Marbled steak", { photoVersion: 2 }),
-          dish(7580, "Bifes de vaca em fatias", "Sliced beef steaks", { photoVersion: 2 }),
-          dish(7576, "Cortes de vaca marmoreados", "Marbled beef cuts", { photoVersion: 2 }),
-          dish(7516, "Fatias finas de vaca", "Thinly sliced beef", { photoVersion: 2 }),
-          dish(7524, "Vaca marmoreada em fatias", "Marbled beef slices", { photoVersion: 2 }),
-          dish(7500, "Fatias de carne marmoreada", "Thin cuts of marbled meat", { photoVersion: 2 }),
-          dish(7507, "Fatias de carne temperadas", "Seasoned meat slices", { photoVersion: 2 }),
-          dish(7633, "Medalhões para a grelha", "Medallions for the grill"),
-          dish(7491, "Barriga de porco em tiras grossas", "Thick-cut pork belly", { photoVersion: 2 }),
-          dish(7509, "Barriga de porco marinada", "Marinated pork belly", { photoVersion: 2 }),
-          dish(7663, "Bifes de porco marinados", "Marinated pork steaks"),
-          dish(7636, "Fatias de carne marinada", "Marinated meat slices"),
-          dish(7489, "Tiras marinadas para a grelha", "Marinated strips for the grill"),
-          dish(7608, "Frango marinado", "Marinated chicken"),
-        ],
-      },
-      {
-        id: "legumes",
-        name: { pt: "Legumes para a grelha", en: "Vegetables for the grill" },
-        dishes: [
-          dish(7664, "Cogumelos", "Mushrooms"),
-          dish(7613, "Curgete em rodelas", "Sliced courgette"),
-          dish(7615, "Batata-doce em rodelas", "Sliced sweet potato"),
-          dish(7611, "Batata em rodelas", "Sliced potato"),
+          dish(7519, "Salmão braseado em fatias", "Sliced seared salmon"),
         ],
       },
     ],
@@ -130,7 +92,7 @@ export const menuGroups: MenuGroup[] = [
           }),
           dish(7704, "Sashimi de atum", "Tuna sashimi"),
           dish(7712, "Sashimi de peixe branco", "White fish sashimi"),
-          dish(7582, "Camarão para a grelha", "Prawns for the grill", { photoVersion: 2 }),
+          dish(7582, "Camarão para a grelha", "Prawns for the grill"),
           dish(7532, "Vieiras na concha", "Scallops on the shell"),
           dish(7714, "Lagostim sobre gelo", "Langoustine on ice"),
           { name: { pt: "Sashimi em fatias finas", en: "Thin-cut sashimi" } },
@@ -141,11 +103,11 @@ export const menuGroups: MenuGroup[] = [
         name: { pt: "Nigiri", en: "Nigiri" },
         dishes: [
           dish(7667, "Nigiri de salmão", "Salmon nigiri"),
-          dish(7671, "Nigiri de salmão com cobertura crocante", "Salmon nigiri with a crispy topping", { photoVersion: 2 }),
+          dish(7671, "Nigiri de salmão com cobertura crocante", "Salmon nigiri with a crispy topping"),
           dish(7672, "Nigiri de salmão braseado", "Seared salmon nigiri"),
-          dish(7674, "Nigiri braseado com molho", "Seared nigiri with sauce", { photoVersion: 2 }),
-          dish(7677, "Nigiri de atum", "Tuna nigiri", { photoVersion: 2 }),
-          dish(7678, "Nigiri de peixe branco", "White fish nigiri", { photoVersion: 2 }),
+          dish(7674, "Nigiri braseado com molho", "Seared nigiri with sauce"),
+          dish(7677, "Nigiri de atum", "Tuna nigiri"),
+          dish(7678, "Nigiri de peixe branco", "White fish nigiri"),
           dish(7691, "Nigiri de camarão", "Prawn nigiri"),
           dish(7684, "Nigiri com alga e molho", "Nigiri with nori and glaze"),
           dish(7686, "Nigiri de abacate", "Avocado nigiri"),
@@ -216,6 +178,43 @@ export const menuGroups: MenuGroup[] = [
           dish(7708, "Taco com peixe picado e flores", "Sushi taco with diced fish and flowers"),
           dish(7709, "Taco com peixe branco e creme", "White fish taco with a creamy topping"),
           dish(7711, "Taco com fatias de salmão", "Taco with sliced salmon"),
+        ],
+      },
+    ],
+  },
+  {
+    id: "bbq",
+    name: { pt: "BBQ coreano", en: "Korean BBQ" },
+    categories: [
+      {
+        id: "carnes",
+        name: { pt: "Carnes para a grelha", en: "Meats for the grill" },
+        description: { pt: "Cortes e marinados para grelhar à mesa.", en: "Cuts and marinated meats to cook on your tabletop grill." },
+        dishes: [
+          dish(7586, "Bife marmoreado", "Marbled steak"),
+          dish(7580, "Bifes de vaca em fatias", "Sliced beef steaks"),
+          dish(7576, "Cortes de vaca marmoreados", "Marbled beef cuts"),
+          dish(7516, "Fatias finas de vaca", "Thinly sliced beef"),
+          dish(7524, "Vaca marmoreada em fatias", "Marbled beef slices"),
+          dish(7500, "Fatias de carne marmoreada", "Thin cuts of marbled meat"),
+          dish(7507, "Fatias de carne temperadas", "Seasoned meat slices"),
+          dish(7633, "Medalhões para a grelha", "Medallions for the grill"),
+          dish(7491, "Barriga de porco em tiras grossas", "Thick-cut pork belly"),
+          dish(7509, "Barriga de porco marinada", "Marinated pork belly"),
+          dish(7663, "Bifes de porco marinados", "Marinated pork steaks"),
+          dish(7636, "Fatias de carne marinada", "Marinated meat slices"),
+          dish(7489, "Tiras marinadas para a grelha", "Marinated strips for the grill"),
+          dish(7608, "Frango marinado", "Marinated chicken"),
+        ],
+      },
+      {
+        id: "legumes",
+        name: { pt: "Legumes para a grelha", en: "Vegetables for the grill" },
+        dishes: [
+          dish(7664, "Cogumelos", "Mushrooms"),
+          dish(7613, "Curgete em rodelas", "Sliced courgette"),
+          dish(7615, "Batata-doce em rodelas", "Sliced sweet potato"),
+          dish(7611, "Batata em rodelas", "Sliced potato"),
         ],
       },
     ],

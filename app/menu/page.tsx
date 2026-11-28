@@ -5,6 +5,7 @@ import { BookingButton } from "@/components/BookingButton";
 import { Footer } from "@/components/Footer";
 import { LocalizedImage, Text } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
+import { menuPhotoSrc } from "@/lib/assets";
 import { copy, menuHref, restaurant } from "@/lib/content";
 import { menuCategories, menuCopy, menuGroups, type MenuCategory, type MenuDish } from "@/lib/menu";
 import { getRestaurantLegalLinks } from "@/lib/restaurant-legal";
@@ -32,14 +33,12 @@ const dishSizes = [
 ].join(", ");
 
 function DishCard({ dish, category, eager }: { dish: MenuDish; category: MenuCategory; eager: boolean }) {
-  const photoVersionSuffix = dish.photoVersion ? `-v${dish.photoVersion}` : "";
-
   return (
     <li className={dish.photo ? undefined : "menu-dish-text"}>
       <div className={dish.photo ? "photo-frame menu-dish-photo" : undefined}>
         {dish.photo && (
           <LocalizedImage
-            src={`/images/menu-charcoal/DSCF${dish.photo}${photoVersionSuffix}.webp`}
+            src={menuPhotoSrc(dish.photo)}
             alt={dish.alt ?? dish.name}
             fill
             sizes={dishSizes}

@@ -16,8 +16,8 @@ Open http://localhost:3000. Run `npm run lint`, `npm run typecheck`, and `npm ru
 ## Edit content
 
 - [Restaurant details and translations](lib/content.ts). Edit the contact details, hours, pricing entries, optional pricing conditions, promotion terms, and sample reviews here. Replace the reviews and set `isSample` to `false` once genuine copy is available.
-- [Photography](lib/assets.ts). The site uses WebP photos and brand artwork from `public/images`. The homepage showcase uses `public/images/food`.
-- [Menu categories and dishes](lib/menu.ts). Edit the Portuguese and English names, category order, and optional dish details here. The `/menu` page uses the supplied photos in `public/images/menu-charcoal`.
+- [Photography](lib/assets.ts). The homepage menu showcase and the `/menu` page share the retouched WebP photos in `public/images/menu-charcoal-v2`.
+- [Menu categories and dishes](lib/menu.ts). Edit the Portuguese and English names, category order, and optional dish details here.
 - [Portuguese metadata](app/layout.tsx). The favicon and social preview use artwork from the supplied logo.
 - Booking buttons open `/reservation`, which embeds the Intelis URL set in `lib/content.ts`. Set `NEXT_PUBLIC_MENU_URL` to add a menu document link at the bottom of `/menu`. For a PDF in `public/`, use a root-relative URL such as `/menu.pdf`.
 
