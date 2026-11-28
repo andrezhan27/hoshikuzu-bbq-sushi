@@ -5,7 +5,6 @@ import { BookingButton } from "@/components/BookingButton";
 import { Footer } from "@/components/Footer";
 import { LocalizedImage, Text } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
-import { menuPhotoSrc } from "@/lib/assets";
 import { copy, menuHref, restaurant } from "@/lib/content";
 import { menuCategories, menuCopy, menuGroups, type MenuCategory, type MenuDish } from "@/lib/menu";
 import { getRestaurantLegalLinks } from "@/lib/restaurant-legal";
@@ -32,25 +31,37 @@ const dishSizes = [
   "calc((100vw - 376px) / 3)",
 ].join(", ");
 
+const dishPhotoWidths = [320, 400, 560, 750, 960, 1200, 1440] as const;
+
+function dishPhotoSrc(photo: number, width: (typeof dishPhotoWidths)[number]) {
+  return `/images/menu-charcoal-v3/${width}/DSCF${photo}.webp`;
+}
+
 function DishCard({ dish, category, eager }: { dish: MenuDish; category: MenuCategory; eager: boolean }) {
+  const photo = dish.photo;
+
   return (
-    <li className={dish.photo ? undefined : "menu-dish-text"}>
-      <div className={dish.photo ? "photo-frame menu-dish-photo" : undefined}>
-        {dish.photo && (
+    <li className={photo ? undefined : "menu-dish-text"}>
+      {photo && (
+        <picture className="photo-frame menu-dish-photo">
+          <source
+            type="image/webp"
+            sizes={dishSizes}
+            srcSet={dishPhotoWidths.map((width) => `${dishPhotoSrc(photo, width)} ${width}w`).join(", ")}
+          />
           <LocalizedImage
-            src={menuPhotoSrc(dish.photo)}
+            src={dishPhotoSrc(photo, 750)}
             alt={dish.alt ?? dish.name}
             fill
-            sizes={dishSizes}
-            quality={category.id === "nigiri" ? 85 : undefined}
+            unoptimized
             loading={eager ? "eager" : "lazy"}
           />
-        )}
+        </picture>
+      )}
+      <div className="menu-dish-caption">
         {dish.isNew && <span className="menu-dish-badge"><Text value={menuCopy.newDish} /></span>}
-        <div className="menu-dish-caption">
-          {dish.photo && <p className="menu-kicker"><Text value={category.name} /></p>}
-          <h3><Text value={dish.name} /></h3>
-        </div>
+        {photo && <p className="menu-kicker"><Text value={category.name} /></p>}
+        <h3><Text value={dish.name} /></h3>
       </div>
       {(dish.description || dish.dietary || dish.price) && (
         <div className="menu-dish-details">

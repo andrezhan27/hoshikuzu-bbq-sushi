@@ -135,7 +135,7 @@
 .menu-dish-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 1.5rem 16px;
 }
 
 .menu-dish-text {
@@ -144,40 +144,21 @@
 }
 
 .menu-dish-text .menu-dish-caption {
-  padding: 1rem 0 0;
+  padding-block-start: 1rem;
 }
 
 .menu-dish-photo {
-  display: grid;
-  align-items: end;
+  display: block;
   aspect-ratio: 4 / 3;
   border-radius: 10px;
-}
-
-.menu-dish-photo::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(to bottom, transparent 38%, rgb(8 8 7 / 49%) 68%, rgb(8 8 7 / 96%) 100%);
-  pointer-events: none;
 }
 
 .menu-dish-photo img {
   transition: transform 400ms ease;
 }
 
-#nigiri .menu-dish-photo::after {
-  background: linear-gradient(to bottom, transparent 42%, rgb(8 8 7 / 44%) 68%, rgb(8 8 7 / 96%) 100%);
-}
-
-#nigiri .menu-dish-photo img {
-  filter: brightness(1.045) contrast(1.035);
-}
-
 .menu-dish-caption {
-  position: relative;
-  z-index: 1;
-  padding: 18px 20px;
+  padding-block-start: 0.75rem;
 }
 
 .menu-dish-caption .menu-kicker {
@@ -195,10 +176,8 @@
 }
 
 .menu-dish-badge {
-  position: absolute;
-  z-index: 1;
-  top: 0.9rem;
-  left: 0.9rem;
+  display: inline-block;
+  margin-block-end: 0.3rem;
   border-radius: var(--control-radius);
   background: var(--gold-light);
   color: var(--hero-black);
@@ -382,6 +361,6 @@
 @media (width >= 1280px) {
   .menu-dish-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    column-gap: 20px;
   }
 }
