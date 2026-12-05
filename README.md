@@ -20,7 +20,7 @@ Open http://localhost:3000. Run `npm run lint`, `npm run typecheck`, and `npm ru
 - [Menu photography](app/menu/page.tsx). The `/menu` page serves responsive WebPs from the width folders in `public/images/menu-charcoal-v3`. Export each width directly from the original at WebP quality 85. Publish replacement photos at a new versioned path and update the cache rule in `next.config.ts` so visitors receive the new files.
 - [Menu categories and dishes](lib/menu.ts). Edit the Portuguese and English names, category order, and optional dish details here.
 - [Portuguese metadata](app/layout.tsx). The favicon and social preview use artwork from the supplied logo.
-- Booking buttons open `/reservation`, which embeds the Intelis URL set in `lib/content.ts`. Set `NEXT_PUBLIC_MENU_URL` to add a menu document link at the bottom of `/menu`. For a PDF in `public/`, use a root-relative URL such as `/menu.pdf`.
+- Booking buttons call the restaurant using the phone number set in `lib/content.ts`. The `/reservation` page keeps the Intelis widget for future use. Set `NEXT_PUBLIC_MENU_URL` to add a menu document link at the bottom of `/menu`. For a PDF in `public/`, use a root-relative URL such as `/menu.pdf`.
 
 - Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` on the server to render the legal links. The key needs read access to `terms_and_conditions_url` and `privacy_policy_url` in `restaurants` for the row with `id = hoshikuzu`. The site omits unavailable links and refreshes successful results every five minutes.
 
