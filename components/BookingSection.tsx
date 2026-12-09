@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { marbledSteak } from "@/lib/assets";
+import { assets } from "@/lib/assets";
 import { copy } from "@/lib/content";
 import { BookingButton } from "./BookingButton";
 import { Text } from "./LanguageProvider";
@@ -11,7 +11,7 @@ export function BookingSection() {
       <div className="shell feature-container">
         <div className="feature-card booking-card liquid-glass">
           <div className="feature-image photo-frame" aria-hidden>
-            <Image src={marbledSteak.src} alt="" fill sizes="(min-width: 90rem) 730px, (min-width: 51rem) 51vw, 90vw" />
+            <Image src={assets.booking} alt="" fill sizes="(min-width: 90rem) 730px, (min-width: 51rem) 51vw, 90vw" />
           </div>
           <div className="feature-copy">
             <SectionEmbers variant="clusters" />

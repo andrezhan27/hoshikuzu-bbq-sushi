@@ -7,6 +7,7 @@ import { LocalizedImage, Text } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
 import { copy, menuHref, restaurant } from "@/lib/content";
 import { menuCategories, menuCopy, menuGroups, type MenuCategory, type MenuDish } from "@/lib/menu";
+import { menuPhotoSrc, menuPhotoSrcSet } from "@/lib/menu-photos";
 import { getRestaurantLegalLinks } from "@/lib/restaurant-legal";
 import { MenuNavigation } from "./MenuNavigation";
 import "./menu.css";
@@ -31,26 +32,16 @@ const dishSizes = [
   "calc((100vw - 376px) / 3)",
 ].join(", ");
 
-const dishPhotoWidths = [320, 400, 560, 750, 960, 1200, 1440] as const;
-
-function dishPhotoSrc(photo: number, width: (typeof dishPhotoWidths)[number]) {
-  return `/images/menu-charcoal-v3/${width}/DSCF${photo}.webp`;
-}
-
 function DishCard({ dish, category, eager }: { dish: MenuDish; category: MenuCategory; eager: boolean }) {
-  const photo = dish.photo;
+  const { photo } = dish;
 
   return (
     <li className={photo ? undefined : "menu-dish-text"}>
       {photo && (
         <picture className="photo-frame menu-dish-photo">
-          <source
-            type="image/webp"
-            sizes={dishSizes}
-            srcSet={dishPhotoWidths.map((width) => `${dishPhotoSrc(photo, width)} ${width}w`).join(", ")}
-          />
+          <source type="image/webp" sizes={dishSizes} srcSet={menuPhotoSrcSet(photo)} />
           <LocalizedImage
-            src={dishPhotoSrc(photo, 750)}
+            src={menuPhotoSrc(photo)}
             alt={dish.alt ?? dish.name}
             fill
             unoptimized

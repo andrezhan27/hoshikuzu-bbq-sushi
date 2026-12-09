@@ -7,7 +7,7 @@ const config: NextConfig = {
   async headers() {
     return [
       {
-        source: "/images/menu-charcoal-v3/:path*",
+        source: "/images/menu-black-studio-v1/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];

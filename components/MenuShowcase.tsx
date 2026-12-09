@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, type PointerEvent, type WheelEvent } from "react";
 import { menuRows } from "@/lib/assets";
 import { copy, menuHref } from "@/lib/content";
+import { menuPhotoSrc, menuPhotoSrcSet } from "@/lib/menu-photos";
 import { Text, useLanguage } from "./LanguageProvider";
 import { SectionEmbers } from "./SectionEmbers";
 
@@ -22,6 +23,7 @@ function MenuRow({ photos, row }: { photos: (typeof menuRows)[number]; row: numb
   const pauseAutoplay = useRef<(() => void) | null>(null);
   const resumeAutoplay = useRef<(() => void) | null>(null);
   const label = row === 0 ? copy.bbqRow : copy.sushiRow;
+  const sizes = row === 0 ? "max(28vw, 11rem)" : "max(23vw, clamp(10rem, 25vw, 21rem))";
 
   useEffect(() => {
     const scroller = rowRef.current;
@@ -232,15 +234,11 @@ function MenuRow({ photos, row }: { photos: (typeof menuRows)[number]; row: numb
         {[true, false, true].map((duplicate, group) => (
           <ul ref={duplicate ? undefined : sequenceRef} key={group} role="list" aria-hidden={duplicate || undefined}>
             {photos.map((photo) => (
-              <li className="photo-frame food-tile" key={photo.src}>
-                <Image
-                  src={photo.src}
-                  alt={duplicate ? "" : photo.alt[language]}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes={row === 0 ? "max(28vw, 11rem)" : "max(23vw, clamp(10rem, 25vw, 21rem))"}
-                  draggable={false}
-                />
+              <li className="photo-frame food-tile" key={photo.id}>
+                <picture>
+                  <source type="image/webp" sizes={sizes} srcSet={menuPhotoSrcSet(photo.id)} />
+                  <Image src={menuPhotoSrc(photo.id)} alt={duplicate ? "" : photo.alt[language]} fill unoptimized draggable={false} />
+                </picture>
               </li>
             ))}
           </ul>
