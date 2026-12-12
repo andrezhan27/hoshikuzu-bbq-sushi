@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { Menu, Phone, X } from "lucide-react";
+import Link from "next/link";
+import { CalendarDays, Menu, X } from "lucide-react";
 import { assets } from "@/lib/assets";
 import { bookingHref, copy, locales, menuHref, navigation } from "@/lib/content";
 import { useLanguage } from "./LanguageProvider";
@@ -93,9 +94,9 @@ export function Navbar({ page = "home" }: { page?: "home" | "menu" | "reservatio
             ))}
           </div>
           {page !== "reservation" && (
-            <a className="button button-primary nav-book" href={bookingHref} onClick={() => setOpen(false)}>
+            <Link className="button button-primary nav-book" href={bookingHref} onClick={() => setOpen(false)}>
               {copy.book[language]}
-            </a>
+            </Link>
           )}
           <button
             ref={toggle}
@@ -119,10 +120,10 @@ export function Navbar({ page = "home" }: { page?: "home" | "menu" | "reservatio
         </nav>
       </header>
       {page !== "reservation" && (
-        <a className="button button-primary mobile-booking" href={bookingHref} hidden={!scrolled}>
-          <Phone size={16} aria-hidden />
+        <Link className="button button-primary mobile-booking" href={bookingHref} hidden={!scrolled}>
+          <CalendarDays size={16} aria-hidden />
           {copy.book[language]}
-        </a>
+        </Link>
       )}
     </>
   );

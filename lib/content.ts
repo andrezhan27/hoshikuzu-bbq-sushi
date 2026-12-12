@@ -23,7 +23,7 @@ export const restaurant = {
   },
 };
 
-export const bookingHref = restaurant.phoneHref;
+export const bookingHref = "/reservation";
 export const menuHref = "/menu";
 
 export const copy = {
