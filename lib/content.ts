@@ -17,10 +17,7 @@ export const restaurant = {
   complaintsBookUrl: "https://www.livroreclamacoes.pt/Inicio/",
   poweredByUrl: "https://intelis.pt",
   menuUrl: process.env.NEXT_PUBLIC_MENU_URL?.trim() || null,
-  hours: {
-    monday: "12:00–23:00",
-    restOfWeek: { pt: "12:00–15:00 e 18:00–23:00", en: "12:00–15:00 and 18:00–23:00" },
-  },
+  hours: { pt: "12:00–15:00 e 18:00–23:00", en: "12:00–15:00 and 18:00–23:00" },
 };
 
 export const bookingHref = "/reservation";
@@ -97,9 +94,7 @@ export const copy = {
   address: { pt: "Morada", en: "Address" },
   phone: { pt: "Telefone", en: "Phone" },
   hours: { pt: "Horário", en: "Opening hours" },
-  monday: { pt: "Segunda-feira", en: "Monday" },
-  continuous: { pt: "Serviço contínuo", en: "Continuous service" },
-  restOfWeek: { pt: "Terça-feira a domingo", en: "Tuesday to Sunday" },
+  daily: { pt: "Todos os dias", en: "Every day" },
   socials: { pt: "Redes sociais", en: "Social media" },
   tiktok: { pt: "TikTok", en: "TikTok" },
   instagram: { pt: "Instagram", en: "Instagram" },

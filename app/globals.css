@@ -697,7 +697,6 @@ button { cursor: pointer; }
 .opening-hours > div { display: grid; gap: 0.16rem 1rem; margin-top: 0.65rem; }
 .opening-hours dt { color: var(--ivory); }
 .opening-hours dd { font-variant-numeric: tabular-nums; }
-.opening-hours small { display: block; font-size: 0.81rem; }
 .social-card { margin-top: clamp(2rem, 5vw, 4rem); }
 .social-links {
   display: grid;

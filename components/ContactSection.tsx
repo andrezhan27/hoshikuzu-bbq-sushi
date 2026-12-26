@@ -42,12 +42,8 @@ export function ContactSection() {
                 <h3><Text value={copy.hours} /></h3>
                 <dl className="opening-hours">
                   <div>
-                    <dt><Text value={copy.monday} /></dt>
-                    <dd>{restaurant.hours.monday} <small><Text value={copy.continuous} /></small></dd>
-                  </div>
-                  <div>
-                    <dt><Text value={copy.restOfWeek} /></dt>
-                    <dd><Text value={restaurant.hours.restOfWeek} /></dd>
+                    <dt><Text value={copy.daily} /></dt>
+                    <dd><Text value={restaurant.hours} /></dd>
                   </div>
                 </dl>
               </div>
