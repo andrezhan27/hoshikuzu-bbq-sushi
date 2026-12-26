@@ -17,7 +17,7 @@ export const assets = {
   heroDesktop: heroDesktop.src,
   heroMobile: heroMobile.src,
   review: "/images/review-section.webp",
-  booking: "/images/menu-charcoal-v2/DSCF7586.webp",
+  booking: space2.src,
   promotion: "/images/hoshikuzu-raspadinha-promo.webp",
   socialPreview: "/images/hoshikuzu-social-white.webp",
 };
